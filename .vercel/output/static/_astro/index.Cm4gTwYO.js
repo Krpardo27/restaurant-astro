@@ -1,0 +1,1 @@
+function c(r){return new Intl.NumberFormat("es-CL",{style:"currency",currency:"CLP"}).format(r)}function a(r){return r.charAt(0).toLowerCase()}const n=r=>r.reduce((e,t)=>e+t.price*t.quantity,0);export{n as c,c as f,a as t};

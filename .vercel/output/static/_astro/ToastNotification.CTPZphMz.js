@@ -1,0 +1,1 @@
+import{j as o}from"./jsx-runtime.u17CrQMm.js";import{x as t}from"./index.DEBW5JZq.js";function r(){return o.jsx(t,{position:"top-right",autoClose:3e3,hideProgressBar:!1,newestOnTop:!1})}export{r as default};

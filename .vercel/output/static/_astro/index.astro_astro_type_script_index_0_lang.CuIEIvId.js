@@ -1,0 +1,1 @@
+import{a as o}from"./client.DLXegQg0.js";import{n as a}from"./router.BbErJDeQ.js";const t=document.querySelector("#guest-login");t&&t.addEventListener("click",async function(i){const{data:e,error:n}=await o.auth.signInAsGuest();e&&!n&&a("/order/coffee")});
