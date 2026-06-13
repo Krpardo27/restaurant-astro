@@ -1,0 +1,41 @@
+---
+import AddProductVariantButton from "./AddProductVariantButton";
+import { toLowerFirstChar } from "../../utils";
+import { formatPrice } from "../../utils";
+import type { ProductWithVariablePrice } from "@/types";
+
+interface Props {
+  product: ProductWithVariablePrice;
+}
+
+const { product } = Astro.props;
+const keys = ["small", "medium", "large"] as const;
+---
+
+<div class="mt-5 space-y-5">
+  {
+    keys.map((key) => {
+      const variant = product.acf[key];
+
+      return (
+        <dl class="flex justify-between items-center text-lg font-bold">
+          <dt class="text-xl uppercase">{toLowerFirstChar(variant.size)}:</dt>
+          <dd class="flex items-center gap-5">
+            <span class="font-black text-amber-400 text-3xl">
+              {formatPrice(variant.price)}
+            </span>
+            <AddProductVariantButton
+              client:only="react"
+              product={{
+                id: product.id,
+                name: product.title.rendered,
+                price: variant.price,
+                size: variant.size,
+              }}
+            />
+          </dd>
+        </dl>
+      );
+    })
+  }
+</div>

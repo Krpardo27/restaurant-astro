@@ -1,0 +1,51 @@
+---
+import { CategoriesSchema } from "@/types";
+import { currentPage } from "@/utils";
+
+const res = await fetch(
+  `${import.meta.env.API_URL}/restaurant_categories?acf_format=standard`,
+);
+
+const json = await res.json();
+const categories = CategoriesSchema.parse(json);
+
+const { category } = Astro.params;
+---
+
+<div class="mb-8">
+  <h2
+    class="mb-4 text-sm font-semibold uppercase tracking-wider text-slate-500"
+  >
+    Categorías
+  </h2>
+
+  <nav class="flex flex-wrap gap-3">
+    <a
+      href="/admin/products"
+      class:list={[
+        "rounded-xl border px-4 py-2 text-sm font-medium transition-all duration-200",
+        !category
+          ? "border-indigo-600 bg-indigo-600 text-white shadow-md shadow-indigo-500/20"
+          : "border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:text-indigo-600",
+      ]}
+    >
+      Todos los productos
+    </a>
+
+    {
+      categories.map((cat) => (
+        <a
+          href={`/admin/products/${cat.slug}`}
+          class:list={[
+            "rounded-xl border px-4 py-2 text-sm font-medium transition-all duration-200",
+            currentPage(cat.slug, category!)
+              ? "border-indigo-600 bg-indigo-600 text-white shadow-md shadow-indigo-500/20"
+              : "border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:text-indigo-600",
+          ]}
+        >
+          {cat.name}
+        </a>
+      ))
+    }
+  </nav>
+</div>

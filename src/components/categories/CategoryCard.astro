@@ -1,0 +1,26 @@
+---
+import type { Category } from "@/types";
+import { Picture } from "astro:assets";
+
+interface Props {
+  category: Category;
+}
+const { category } = Astro.props;
+const currentCategory = () => category.slug === Astro.params.category;
+
+---
+<div
+  class={`${currentCategory() ? 'bg-amber-400' : ''} flex items-center gap-3 p-3 border-t border-gray-200 last-of-type:border-b cursor-pointer hover:bg-gray-100 transition-colors`}
+>
+  <Picture
+    src={category.acf.icon}
+    alt={`Imagen de categoria ${category.name}`}
+    width={300}
+    height={300}
+    class={"w-20 h-20"}
+  />
+
+  <a href={`/order/${category.slug}`} class="text-lg text-gray-800 font-bold">
+    {category.name}
+  </a>
+</div>

@@ -1,0 +1,72 @@
+---
+import { actions, isActionError, isInputError } from "astro:actions";
+import AuthLayout from "@/layouts/AuthLayout.astro";
+import ErrorMessage from "@/components/ui/ErrorMessage.astro";
+
+const result = Astro.getActionResult(actions.auth.signIn);
+const inputErrors = isInputError(result?.error) ? result.error.fields : {};
+const actionError = isActionError(result?.error) ? result.error.message : null;
+
+if (result?.data && !result.error) {
+    return Astro.redirect("/admin");
+}
+---
+
+<AuthLayout title="Iniciar Sesión">
+  {actionError && <ErrorMessage>{actionError}</ErrorMessage>}
+  <form
+    action={actions.auth.signIn}
+    method="POST"
+    class="space-y-5 mt-6 w-full"
+    novalidate
+  >
+    {/* Campo: Usuario */}
+    <div>
+      <label for="username" class="block text-sm font-medium mb-2">
+        Usuario
+      </label>
+      <input
+        type="text"
+        name="username"
+        id="username"
+        autocomplete="username"
+        placeholder="Ingresa tu usuario"
+        required
+        class="w-full rounded-xl px-4 py-3 text-sm transition placeholder:/40 border focus:outline-hidden focus:outline-0 focus:border-amber-400 focus:ring-amber-400/20 disabled:opacity-50 disabled:cursor-not-allowed"
+      />
+      {
+        inputErrors.username && (
+          <ErrorMessage>{inputErrors.username.join(", ")}</ErrorMessage>
+        )
+      }
+    </div>
+    {/* Campo: Contraseña */}
+    <div>
+      <label for="password" class="block text-sm font-medium mb-2">
+        Contraseña
+      </label>
+      <input
+        type="password"
+        name="password"
+        id="password"
+        autocomplete="current-password"
+        placeholder="••••••••"
+        required
+        class="w-full rounded-xl px-4 py-3 text-sm transition placeholder:/40 border focus:outline-hidden focus:outline-0 focus:border-amber-400 focus:ring-amber-400/20 disabled:opacity-50 disabled:cursor-not-allowed"
+      />
+      {
+        inputErrors.password && (
+          <ErrorMessage>{inputErrors.password.join(", ")}</ErrorMessage>
+        )
+      }
+    </div>
+    <div class="pt-2">
+      <button
+        type="submit"
+        class="flex w-full justify-center items-center rounded-xl bg-black px-4 py-3 text-sm font-semibold text-white border border-[#dedede]/15 shadow-xl shadow-black/40 hover:bg-[#1c1c1c] hover:border-amber-400/50 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-400/20"
+      >
+        Iniciar Sesión
+      </button>
+    </div>
+  </form>
+</AuthLayout>

@@ -1,0 +1,49 @@
+---
+import { Picture } from "astro:assets";
+import type { Product, ProductWithVariablePrice } from "@/types";
+import { formatPrice } from "@/utils";
+import AddProductButton from "./AddProductButton";
+import PriceVariants from "./PriceVariants.astro";
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+---
+
+<div class="border border-gray-200">
+  <Picture
+    src={product.featured_images.full.url}
+    alt={product.title.rendered}
+    width={product.featured_images.full.width}
+    height={product.featured_images.full.height}
+    formats={["avif", "webp", "jpeg"]}
+  />
+  <div class="p-5">
+    {product.restaurant_category && (
+      <span class="text-xs font-bold uppercase tracking-wider text-amber-500 block mb-1">
+        {product.restaurant_category.name}
+      </span>
+    )}
+    <h3 class="text-xl font-black h-20" set:html={product.title.rendered}></h3>
+
+    {
+      product.acf.variable_price ? (
+        <PriceVariants product={product as ProductWithVariablePrice} />
+      ) : (
+        <p class="mt-2 font-black text-amber-400 text-4xl">
+          {formatPrice(product.acf.price)}
+        </p>
+        <AddProductButton 
+          client:only="react"
+          product={{
+            id: product.id,
+            name: product.title.rendered,
+            price: product.acf.price,
+          }}
+        />
+      )
+    }
+  </div>
+</div>
